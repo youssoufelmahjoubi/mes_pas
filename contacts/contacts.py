@@ -1,4 +1,17 @@
-contacts=[]
+
+import json
+Fichier="contacts.json"
+def charger():
+    try:
+        with open(Fichier,"r",encoding= "utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+def sauvgarder():
+    with open(Fichier, "w", encoding="utf-8") as f:
+        json.dump(contacts, f, ensureascii= False, index=2)
+
+contacts=charger()
 def ajouter(nom,telephone):
     contacts.append({"nom": nom , "telephone": telephone})
 def affichage():
